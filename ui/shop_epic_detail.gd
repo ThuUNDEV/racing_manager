@@ -64,6 +64,8 @@ static var _art := {}
 static func art(file: String) -> Texture2D:
 	if not _art.has(file):
 		_art[file] = load(ART + file + ".png") as Texture2D
+		if file == "button":
+			_art[file] = HdUi.Soft.recolor_action("epic_" + file, _art[file])
 	return _art[file]
 
 
