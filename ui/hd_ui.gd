@@ -14,7 +14,7 @@ const C_NAVY := Color("0e2b5c")
 const C_TEXT := Color("0e2b5c")
 const C_MUTED := Color("5f7391")
 const C_BLUE := Color("62b8e5")
-const C_ORANGE := Color("ff913f")
+static var C_ORANGE: Color = Soft.accent("base")
 const C_GOLD := Color("aa762a")
 const C_GREEN := Color("31835d")
 const C_RED := Color("c85555")
@@ -247,7 +247,7 @@ static func style_button(b: Button, kind: String) -> void:
 	text_depth(b, col == Color.WHITE)
 	if col == Color.WHITE:
 		# Chữ nút kẹo như demo: trắng, viền đậm cùng tông nút, đổ bóng nhẹ.
-		var rim := Color("8a3a05") if kind in ["race", "orange", "upgrade", "buy", "action", "amber"] else Color("14407c")
+		var rim := Soft.accent("rim", kind == "amber") if kind in ["race", "orange", "upgrade", "buy", "action", "amber"] else Color("14407c")
 		b.add_theme_color_override("font_outline_color", rim)
 		b.add_theme_constant_override("outline_size", 4)
 		b.add_theme_color_override("font_shadow_color", Color(rim, 0.45))

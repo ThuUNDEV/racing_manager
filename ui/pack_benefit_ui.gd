@@ -286,7 +286,7 @@ static func gifts(rows: Array, income: bool, scale: float) -> VBoxContainer:
 
 static func style_cta(button: Button, scale: float) -> void:
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		var skin := _skin("button_orange.svg", 18)
+		var skin := HdUi.Soft.surface("race", Vector4.ONE * 18) as StyleBoxTexture
 		skin.set_content_margin_all(0)
 		if state == "disabled":
 			skin = _skin("button_disabled.svg", 18)
@@ -301,7 +301,7 @@ static func style_cta(button: Button, scale: float) -> void:
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		button.add_theme_color_override(state, Color.WHITE)
 	button.add_theme_color_override("font_disabled_color", Color("f5f0e8"))
-	button.add_theme_color_override("font_outline_color", Color("c4520e"))
+	button.add_theme_color_override("font_outline_color", HdUi.Soft.accent("rim"))
 	button.add_theme_constant_override("outline_size", 2)
 
 

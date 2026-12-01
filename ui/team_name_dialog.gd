@@ -159,7 +159,7 @@ func _button(text: String, action: Callable, light: bool = true, primary: bool =
 	HdUi.text_depth(button, not light or primary)
 	for state in ["normal", "hover", "pressed"]:
 		var skin := StyleBoxFlat.new()
-		skin.bg_color = Color("d66a00") if primary else Color.WHITE if light else Color("2362ad")
+		skin.bg_color = HdUi.Soft.accent("base") if primary else Color.WHITE if light else Color("2362ad")
 		if state == "hover":
 			skin.bg_color = skin.bg_color.lightened(0.08)
 		elif state == "pressed":

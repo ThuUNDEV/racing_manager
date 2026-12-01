@@ -134,7 +134,7 @@ func _limited_slot(sku: String) -> Control:
 		badge.name = "BestValue"
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.autowrap_mode = TextServer.AUTOWRAP_OFF
-		var badge_skin := Soft.flat(Color("ff7a1a"), 2, 10)
+		var badge_skin := Soft.flat(HdUi.Soft.accent("base"), 2, 10)
 		badge.add_theme_stylebox_override("normal", badge_skin)
 		column.add_child(badge)
 	for reward: Dictionary in PackUi.rewards(product):
@@ -167,9 +167,9 @@ func _tabs(skus: Array) -> Control:
 		tab.add_theme_font_size_override("font_size", 14)
 		var on := sku == _picked
 		for state in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
-			var fill := Color("ff8a2a") if on else Color("f7efe2")
+			var fill := HdUi.Soft.accent("base") if on else Color("f7efe2")
 			var box := Soft.flat(fill, 4, 14)
-			box.border_color = Color("d5570e") if on else Color("eadfcb")
+			box.border_color = HdUi.Soft.accent("lo") if on else Color("eadfcb")
 			box.set_border_width_all(2)
 			tab.add_theme_stylebox_override(state, box)
 		var ink := Color.WHITE if on else INK
@@ -341,7 +341,7 @@ func _buy_button(sku: String, font_size: int) -> Button:
 		var top := Color("c9ced2") if disabled else Color("ffab4d" if state == "hover" else ("e8700f" if pressed else "ff9a2e"))
 		button.add_theme_stylebox_override(state, ButtonSkin.palette(top, Color("b8bec3") if disabled else Color("e8700f" if pressed else "ff831e"), Color("9aa1a6") if disabled else Color("a8420a" if pressed else "d5570e")))
 		button.add_theme_color_override("font_" + state + "_color" if state != "normal" else "font_color", Color("657079") if disabled else Color.WHITE)
-	button.add_theme_color_override("font_outline_color", Color("a2420a"))
+	button.add_theme_color_override("font_outline_color", HdUi.Soft.accent("rim"))
 	button.add_theme_constant_override("outline_size", 0 if button.disabled else 3)
 	var focus := Soft.flat(Color.TRANSPARENT, 0, 24)
 	focus.border_color = Color("168cc2")

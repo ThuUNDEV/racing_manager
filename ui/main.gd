@@ -10,14 +10,14 @@ const TutorialMapFocus = preload("res://ui/tutorial_map_focus.gd")
 ## UI-05 Kết quả, UI-06 Thu nhập vắng mặt, UI-07 quà ngày. Dựng hoàn toàn bằng code.
 
 ## Bảng màu theo gói asset Racing UI HD (xanh UI, cam hành động, vàng thưởng, lá nhận; xem HdUi).
-## Tên hằng giữ nguyên để phần code bên dưới không phải đổi: C_CYAN là màu nhấn (cam), C_PANEL là màu nền thẻ.
+## Tên hằng giữ nguyên để phần code bên dưới không phải đổi: C_CYAN là màu nhấn (màu hành động), C_PANEL là màu nền thẻ.
 const ROOT := "res://assets/workshop_gp/"
 const RACE_SPEED := 1.0  # thời gian đua = giờ thật; độ nhanh của xe nằm ở sim.json traffic.speed_scale
 const HD := "res://assets/racing_ui_hd/"
 const C_BG := Color("fff8ee")
 const C_PANEL := HdUi.C_PANEL
 const C_PANEL_HI := HdUi.C_PANEL_HI
-const C_CYAN := HdUi.C_ORANGE
+static var C_CYAN: Color = HdUi.C_ORANGE
 const C_GOLD := HdUi.C_GOLD
 const C_TEXT := HdUi.C_TEXT
 const C_MUTED := HdUi.C_MUTED
@@ -74,8 +74,8 @@ const NAV_BLEED := 10.0  # phần khay điều hướng lấn ra ngoài màn hì
 const NAV_TRAY_COLOR := Color("fdf5ea")
 const NAV_RIM_COLOR := Color("f3e8d6")
 const NAV_TRAY_EDGE := Color("efe1cc")
-const NAV_PILL_COLOR := Color("fcb744")
-const NAV_PILL_EDGE := Color("e8962a")
+static var NAV_PILL_COLOR: Color = HdUi.Soft.accent("pill", true)
+static var NAV_PILL_EDGE: Color = HdUi.Soft.accent("edge", true)
 const NAV_INNER_GAP := 2.5        # khe giữa tấm kem trong khay và mặt cam tab Đua
 const NAV_INNER_TOP := 3.6        # tấm kem trong khay thấp hơn cạnh trên khay (dải viền nhạt)
 const NAV_INNER_RADIUS := 10
@@ -543,7 +543,7 @@ func _build_ui() -> void:
 	selected_skin.set_border_width_all(0)
 	selected_skin.border_width_bottom = 3
 	selected_skin.border_color = NAV_PILL_EDGE
-	selected_skin.shadow_color = Color(0.55, 0.3, 0.05, 0.18)
+	selected_skin.shadow_color = HdUi.Soft.accent("tint", true)
 	selected_skin.shadow_size = 3
 	selected_skin.shadow_offset = Vector2(0, 2)
 	_nav_pill.add_theme_stylebox_override("panel", selected_skin)
@@ -1161,11 +1161,11 @@ func _style_team_tab(button: Button, selected: bool) -> void:
 		skin.set_corner_radius_all(11)
 		skin.content_margin_left = 12
 		skin.content_margin_right = 12
-		skin.bg_color = Color("ff9225") if selected else Color("fff7e9")
+		skin.bg_color = HdUi.Soft.accent("base", true) if selected else Color("fff7e9")
 		if state in ["hover", "hover_pressed"]:
-			skin.bg_color = Color("ffad45") if selected else Color("d2e3f1")
+			skin.bg_color = HdUi.Soft.accent("hi", true) if selected else Color("d2e3f1")
 		elif state == "pressed":
-			skin.bg_color = Color("ed7e19") if selected else Color("c5dbed")
+			skin.bg_color = HdUi.Soft.accent("lo", true) if selected else Color("c5dbed")
 		button.add_theme_stylebox_override(state, skin)
 	HdUi.ButtonSkin.apply(button)
 	var focus := StyleBoxFlat.new()

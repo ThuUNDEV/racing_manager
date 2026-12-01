@@ -93,6 +93,7 @@ Quy tắc chung:
   - `ui/soft_miniature.gd` (`Soft`): màu, icon cut-out, panel; lấy texture theo id trong `assets/soft_miniature_ui_v1/manifest.json`.
   - `ui/hd_ui.gd` (`HdUi`): bảng màu và StyleBox 9-slice.
   - `ui/button_skin.gd`: nút bo tròn một mặt cho mọi palette.
+  - Màu hành động (đã bỏ cam): `Soft.accent(role, secondary)` trong `ui/soft_miniature.gd`. Xanh lá = hành động chính (mua, mở gói, CTA), xanh dương = điều hướng/trạng thái chọn (`secondary=true`, kind `amber`/`nav_action`). Không viết cứng màu cam; màu cam còn sót tự được `Soft.warm()` đổi trong `ButtonSkin.palette`. Đảo vai bằng biến môi trường `RM_ACCENT=sky`. Chụp kiểm tra: `tests/button_color_preview_test.gd`.
   - Tái dùng những helper này trước khi tự vẽ StyleBox mới. Thiếu asset thì báo, không bịa.
 - Nút, tab, chữ phải hiển thị tốt ở cả 8 ngôn ngữ (chữ Việt/Indonesia dài hơn, chữ Thái/CJK cao hơn). Bắt chữ tràn bằng `tests/league_redesign_preview_test.gd`.
 - Kiểm tra bằng Godot MCP trước: `game_run` rồi `game_scene_tree`/`game_node_get` để xem cây node và kích thước thật, `game_screenshot` để chụp, `game_input` để bấm tab/nút, `game_stop` khi xong. `editor_screenshot` chỉ chụp editor. `game_run` không có tham số biến môi trường, nên không đặt được `XDG_DATA_HOME`. Luôn chạy với `args: ["--economy-test"]`: cờ này chuyển save sang `user://tests/economy_preview/` (đã kiểm ngày 18/11/2026: `save.json` thật không đổi). Chạy `game_run` không có cờ này sẽ ghi vào save thật. Các cờ như `--races=N`, `--gated`, `--tutorial-done` vẫn ghi vào save thật nếu không đi kèm `--economy-test`.

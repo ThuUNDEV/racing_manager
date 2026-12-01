@@ -98,7 +98,7 @@ static func _skin(asset: String, padding: int = 12) -> StyleBoxTexture:
 	var kind := "panel"
 	if asset == "league_header": kind = "hud"
 	elif asset.begins_with("buy_"): kind = "disabled" if asset.contains("locked") or asset.contains("disabled") else "orange"
-	elif asset.begins_with("tab_"): kind = "orange" if asset == "tab_active" else "cancel"
+	elif asset.begins_with("tab_"): kind = "amber" if asset == "tab_active" else "cancel"
 	elif asset == "upgrade_locked": kind = "locked"
 	elif asset in ["icon_tile", "reward_pill"]: kind = "selected"
 	return HdUi.Soft.surface(kind, Vector4.ONE * padding)

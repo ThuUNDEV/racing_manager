@@ -1,7 +1,7 @@
 extends ProgressBar
 ## Soft Miniature: pill cam bóng, viền xanh đồ chơi; chỉ vẽ giá trị tiến độ thật.
 
-@export var fill_color := Color("ff971f")
+@export var fill_color := HdUi.Soft.accent("base")
 const TRACK_BORDER := 3.0
 
 
@@ -36,7 +36,7 @@ func _draw() -> void:
 		var fill_rect := Rect2(inner.position, Vector2(fill_width, inner.size.y))
 		var radius := int(minf(inner.size.y * 0.5, fill_width * 0.5))
 		var fill := _rounded_box(fill_color, radius)
-		fill.border_color = Color("e97516")
+		fill.border_color = HdUi.Soft.accent("lo")
 		fill.border_width_bottom = 2
 		draw_style_box(fill, fill_rect)
 		if fill_width > 12.0:

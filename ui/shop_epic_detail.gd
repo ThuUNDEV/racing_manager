@@ -396,7 +396,7 @@ static func _style_buy(button: Button, scale: float) -> void:
 	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		button.add_theme_color_override(state, Color.WHITE)
 	button.add_theme_color_override("font_disabled_color", Color("f5f0e8"))
-	button.add_theme_color_override("font_outline_color", Color("c4400a"))
+	button.add_theme_color_override("font_outline_color", HdUi.Soft.accent("rim"))
 	button.add_theme_constant_override("outline_size", 3)
 
 

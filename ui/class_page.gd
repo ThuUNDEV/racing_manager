@@ -201,7 +201,7 @@ func _card(cls: Dictionary) -> Control:
 	var id := String(cls["id"])
 	var is_active := id == GameState.active_class
 	var managed := id == GameState.managed_class
-	var card := _surface(Color("fffaf0"), Color("ff9225") if managed else EDGE, 22, 14)
+	var card := _surface(Color("fffaf0"), HdUi.Soft.accent("base", true) if managed else EDGE, 22, 14)
 	card.name = "ClassCard_" + id
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 12)

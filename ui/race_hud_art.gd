@@ -1,6 +1,7 @@
 extends RefCounted
 ## Separate empty skins, decorative icons, and live labels for the fixed race HUD.
 const ROOT := "res://assets/soft_miniature_race_ui_v3/"
+const Soft = preload("res://ui/soft_miniature.gd")
 static var _textures: Dictionary = {}
 
 static func texture(path: String) -> Texture2D:
@@ -11,6 +12,8 @@ static func texture(path: String) -> Texture2D:
 static func skin(name: String) -> StyleBoxTexture:
 	var result := StyleBoxTexture.new()
 	result.texture = texture("skins/" + name)
+	if name == "facilities_orange":
+		result.texture = Soft.recolor_action("race_hud_" + name, result.texture, Soft.secondary_palette())
 	# Corners stay intact while only the middle stretches.
 	var margin := minf(result.texture.get_height() * 0.25, result.texture.get_width() * 0.24)
 	result.texture_margin_left = margin

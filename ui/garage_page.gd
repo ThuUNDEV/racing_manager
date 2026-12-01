@@ -16,7 +16,7 @@ const C_LINE := Color("d8e2df")
 const C_INK := Color("0e2b5c")
 const C_TEXT := Color("0e2b5c")
 const C_MUTED := Color("5f7391")
-const C_ORANGE := Color("f2790a")
+static var C_ORANGE: Color = HdUi.Soft.accent("base")
 const C_GOOD := Color("15803d")
 const C_BAD := Color("c62828")
 
@@ -271,9 +271,9 @@ func _cta(text: String, enabled: bool, cb: Callable) -> Button:
 	b.add_theme_font_size_override("font_size", 16)
 	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_style_button(b, C_ORANGE, Color.WHITE, Color("d9620a"))
+	_style_button(b, C_ORANGE, Color.WHITE, HdUi.Soft.accent("lo"))
 	b.add_theme_color_override("font_disabled_color", Color.WHITE)
-	b.add_theme_color_override("font_outline_color", Color("8a3a05") if enabled else Color("6d7480"))
+	b.add_theme_color_override("font_outline_color", HdUi.Soft.accent("rim") if enabled else Color("6d7480"))
 	b.add_theme_constant_override("outline_size", 0)
 	var inactive := _box(Color("eeeae1"), Color("d9d5cd"), 14, 1)
 	inactive.set_meta("rounded_button", true)

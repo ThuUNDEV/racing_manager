@@ -19,6 +19,32 @@ static var _textures: Dictionary = {}
 static var _styles: Dictionary = {}
 static var _button_textures: Dictionary = {}
 static var _gloss_styles: Dictionary = {}
+static var _recolored: Dictionary = {}
+
+## Action colour (replaces the old orange). Switch with RM_ACCENT=leaf|sky or edit the default.
+const PALETTES := {
+	"leaf": {"button": "button_leaf", "hue": 0.21, "base": "5cc427", "hi": "7be04a", "lo": "3fa317", "pill": "b6e88a", "edge": "6fc23a", "rim": "1f5a0c", "tint": Color(0.1, 0.4, 0.1, 0.18)},
+	"sky": {"button": "button_sky", "hue": 0.49, "base": "22a8f5", "hi": "4dbcf8", "lo": "1690d8", "pill": "a8dcfb", "edge": "4aaef0", "rim": "0b4a8a", "tint": Color(0.1, 0.3, 0.6, 0.18)},
+}
+static func active_palette() -> String:
+	var wanted := OS.get_environment("RM_ACCENT")
+	return wanted if PALETTES.has(wanted) else "leaf"
+const ACTION_SKINS := ["button_orange", "button_sky", "nav_tab_selected"]
+
+## Maps any orange-hued colour onto the action palette, keeping its lightness. Other hues pass through.
+static func warm(color: Color) -> Color:
+	if color.h < 0.02 or color.h > 0.095 or color.s < 0.5:
+		return color
+	var base := accent("base")
+	var result := Color.from_hsv(base.h, clampf(base.s * (color.s / 0.8), 0.0, 1.0), clampf(base.v * (color.v / 0.95), 0.0, 1.0), color.a)
+	return result
+
+## Second colour of the pair: navigation, selected states and secondary actions.
+static func secondary_palette() -> String:
+	return "sky" if active_palette() == "leaf" else "leaf"
+
+static func accent(role: String, secondary: bool = false) -> Color:
+	return Color(PALETTES[secondary_palette() if secondary else active_palette()][role])
 
 const GLOSS_PALETTES := {
 	"section": ["e0f7ff", "b3e4f7", "95d1ed"],
@@ -79,7 +105,8 @@ static func surface(kind: String = "panel", padding: Vector4 = Vector4(10, 8, 10
 		"blue": key = "section_blue"
 		"nav": key = "navigation_tray"
 		"hud": key = "hud_resource"
-		"orange", "upgrade", "race", "amber", "buy", "action": key = "button_orange"
+		"orange", "upgrade", "race", "buy", "action": key = "button_orange"
+		"amber", "nav_action": key = "button_sky"
 		"tab_on", "menu_on": key = "nav_tab_selected"
 		"claim", "reward": key = "badge_mint"
 		"selected": key = "panel_inventory_selected"
@@ -88,7 +115,14 @@ static func surface(kind: String = "panel", padding: Vector4 = Vector4(10, 8, 10
 		"trough": key = "badge_blue"
 		"inventory": key = "panel_inventory"
 	if not _styles.has(key):
-		_styles[key] = load(ROOT + "godot_styles/" + key + ".tres")
+		var base := load(ROOT + "godot_styles/" + ("button_orange" if key == "button_sky" else key) + ".tres").duplicate() as StyleBoxTexture
+		if key == "button_orange":
+			base.texture = load(ROOT + "runtime_flare/" + String(PALETTES[active_palette()]["button"]) + ".png") as Texture2D
+		elif key == "button_sky":
+			base.texture = load(ROOT + "runtime_flare/" + String(PALETTES[secondary_palette()]["button"]) + ".png") as Texture2D
+		elif key == "nav_tab_selected":
+			base.texture = recolor_action(key, base.texture, secondary_palette())
+		_styles[key] = base
 	var skin := (_styles[key] as StyleBoxTexture).duplicate() as StyleBoxTexture
 	skin.content_margin_left = padding.x
 	skin.content_margin_top = padding.y
@@ -98,6 +132,26 @@ static func surface(kind: String = "panel", padding: Vector4 = Vector4(10, 8, 10
 	skin.set_meta("rounded_button", true)
 	skin.set_meta("soft_skin", key)
 	return skin
+
+static func recolor_action(key: String, source: Texture2D, palette_id: String = "") -> Texture2D:
+	if palette_id == "":
+		palette_id = active_palette()
+	key = palette_id + "/" + key
+	if not _recolored.has(key):
+		var image := source.get_image()
+		if image.is_compressed():
+			image.decompress()
+		image.convert(Image.FORMAT_RGBA8)
+		for y in image.get_height():
+			for x in image.get_width():
+				var pixel := image.get_pixel(x, y)
+				if pixel.a > 0.0 and pixel.s > 0.12:
+					pixel.h = fposmod(pixel.h + float(PALETTES[palette_id]["hue"]), 1.0)
+					image.set_pixel(x, y, pixel)
+		image.generate_mipmaps()
+		_recolored[key] = ImageTexture.create_from_image(image)
+	return _recolored[key]
+
 
 ## Draw text-free faces once. The section's right slice keeps the checker pattern
 ## anchored to the trailing edge at every width.

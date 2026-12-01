@@ -53,9 +53,9 @@ static func action(button: Button, kind: String = "buy", font_size: int = 20) ->
 	for state in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var disabled: bool = state == "disabled"
 		var pressed: bool = state in ["pressed", "hover_pressed"]
-		var top := Color("ff9a2e")
-		var bottom := Color("ff831e")
-		var edge := Color("d5570e")
+		var top := HdUi.Soft.accent("hi")
+		var bottom := HdUi.Soft.accent("base")
+		var edge := HdUi.Soft.accent("lo")
 		if kind == "free":
 			top = Color("80ed37"); bottom = Color("39bb10"); edge = Color("30900e")
 		elif secondary:

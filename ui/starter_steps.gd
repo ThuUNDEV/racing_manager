@@ -36,7 +36,7 @@ func setup(current: String, open_skus: Array) -> void:
 
 
 func _style(step: Button, selected: bool) -> void:
-	var face := ButtonSkin.palette(Color("ffb43c"), Color("ff8a1f"), Color("c4520e")) if selected \
+	var face := ButtonSkin.palette(HdUi.Soft.accent("hi"), HdUi.Soft.accent("base"), HdUi.Soft.accent("rim")) if selected \
 		else ButtonSkin.palette(Color("fff9ee"), Color("fbeedb"), Color("c79f68"))
 	for state in ["normal", "hover", "pressed", "hover_pressed"]:
 		step.add_theme_stylebox_override(state, face)

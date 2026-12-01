@@ -137,7 +137,7 @@ func setup(chain: String) -> void:
 		var top := Color("ecdcc8") if disabled else Color("ffab4d" if state == "hover" else ("e8700f" if pressed else "ff9a2e"))
 		buy_button.add_theme_stylebox_override(state, ButtonSkin.palette(top, Color("e6d4bc") if disabled else Color("e8700f" if pressed else "ff831e"), Color("cbb79b") if disabled else Color("a8420a" if pressed else "d5570e")))
 		buy_button.add_theme_color_override("font_" + state + "_color" if state != "normal" else "font_color", Color("657079") if disabled else Color.WHITE)
-	buy_button.add_theme_color_override("font_outline_color", Color("a2420a"))
+	buy_button.add_theme_color_override("font_outline_color", HdUi.Soft.accent("rim"))
 	buy_button.add_theme_constant_override("outline_size", 4)
 	var focus := Soft.flat(Color.TRANSPARENT, 0, 24)
 	focus.border_color = Color("168cc2")
@@ -213,13 +213,13 @@ func _badge(number: int, step: int) -> Control:
 		skin.border_color = Color("3b9a2a")
 		badge.add_child(_glyph("check", CHECK_SVG))
 	elif number == step:
-		skin.bg_color = Color("ff8a2a")
-		skin.border_color = Color("d5570e")
+		skin.bg_color = HdUi.Soft.accent("base")
+		skin.border_color = HdUi.Soft.accent("lo")
 		var label := _label(str(number), 20, Color.WHITE)
 		label.autowrap_mode = TextServer.AUTOWRAP_OFF
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		label.add_theme_color_override("font_outline_color", Color("a2420a"))
+		label.add_theme_color_override("font_outline_color", HdUi.Soft.accent("rim"))
 		label.add_theme_constant_override("outline_size", 3)
 		badge.add_child(label)
 	else:

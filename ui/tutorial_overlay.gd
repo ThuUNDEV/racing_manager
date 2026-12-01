@@ -187,7 +187,7 @@ func _ready() -> void:
 	_progress = Label.new()
 	_progress.name = "TutorialProgress"
 	_progress.add_theme_font_size_override("font_size", 12)
-	_progress.add_theme_color_override("font_color", Color("8a3a05"))
+	_progress.add_theme_color_override("font_color", HdUi.Soft.accent("rim"))
 	_progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_badge.add_child(_progress)
 	_primary = Button.new()

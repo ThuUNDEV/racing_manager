@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "tool": "built-in image_gen",
+  "model": "built-in image_gen (underlying image model not exposed by tool)",
+  "agent_model": "GPT-6.1-Sol",
+  "reference_image": "/home/thupv/Desktop/DataSSD/racing_manager/Design/Demos/SoftMiniature/approved/01-race.png",
+  "notes": "Color-only concept edit. Preserve full reference aspect ratio; tool output size recorded per file. No runtime/data/save edits.",
+  "variants": [
+    {
+      "id": "A",
+      "prompt": "Use case: precise-object-edit.\nAsset type: full-screen Vietnamese Racing Manager UI color concept, portrait.\nInput image: edit target /home/thupv/Desktop/DataSSD/racing_manager/Design/Demos/SoftMiniature/approved/01-race.png.\nMake an extremely localized color-only edit to the supplied approved Soft Miniature screenshot. Preserve original exact composition, all positions, dimensions, Vietnamese typography and every number, all illustrations, cars, ocean blue backdrop, warm ivory panels, clay materials, shadows and highlights. No redesign, no new text or labels, no A/B marker, no cropping. Requested output 886x1920 if possible, maintain original full screenshot proportions.\nChange ONLY the orange/yellow-orange button surfaces of these five controls: top right “Cơ sở”; the two enabled “3.2K” upgrade buttons for “Động cơ” and “Lốp”; the enabled “3.2K” revenue button for “Vé đua”; and selected bottom navigation tab background behind “Đua”. All three enabled purchase buttons must use the same palette. Preserve their golden coin icons exactly, do not recolor the coins. Keep every grey disabled/locked button exactly grey. Keep green + buttons at the top and green income/status badges unchanged. Preserve the gold trophy, coins, yellow player car and yellow ranking highlight. Keep existing white button text with dark navy outline/shadow readable; selected tab label navy. Preserve soft miniature molded rounded button relief, make edge and lower shadow a darker tone of the new button color.\nPalette variation: A — gentle warm leaf-green / mint green. Button faces muted fresh sage-leaf green (#74B58A / #8DC99C highlights), deeper forest-green edges (#356C54), friendly, calm, clearly stands out against ivory without neon saturation. Selected Đua tab same green family.",
+      "file": "01-race-A-green.png",
+      "size": [
+        887,
+        1773
+      ],
+      "source_image": "/home/thupv/.codex/generated_images/01a2310e-2276-7a71-9a8e-1a84347a9a8b/exec-2827db8d-864a-4330-acfa-448a9de405d1.png"
+    },
+    {
+      "id": "B",
+      "prompt": "Use case: precise-object-edit.\nAsset type: full-screen Vietnamese Racing Manager UI color concept, portrait.\nInput image: edit target /home/thupv/Desktop/DataSSD/racing_manager/Design/Demos/SoftMiniature/approved/01-race.png.\nMake an extremely localized color-only edit to the supplied approved Soft Miniature screenshot. Preserve original exact composition, all positions, dimensions, Vietnamese typography and every number, all illustrations, cars, ocean blue backdrop, warm ivory panels, clay materials, shadows and highlights. No redesign, no new text or labels, no A/B marker, no cropping. Requested output 886x1920 if possible, maintain original full screenshot proportions.\nChange ONLY the orange/yellow-orange button surfaces of these five controls: top right “Cơ sở”; the two enabled “3.2K” upgrade buttons for “Động cơ” and “Lốp”; the enabled “3.2K” revenue button for “Vé đua”; and selected bottom navigation tab background behind “Đua”. All three enabled purchase buttons must use the same palette. Preserve their golden coin icons exactly, do not recolor the coins. Keep every grey disabled/locked button exactly grey. Keep green + buttons at the top and green income/status badges unchanged. Preserve the gold trophy, coins, yellow player car and yellow ranking highlight. Keep existing white button text with dark navy outline/shadow readable; selected tab label navy. Preserve soft miniature molded rounded button relief, make edge and lower shadow a darker tone of the new button color.\nPalette variation: B — rich turquoise teal distinctly darker than the bright sea. Button faces medium-deep jade teal (#208B88 / #45AAA0 highlights), dark navy borders (#164C64), readable white text. Selected Đua tab same teal family with sufficient separation from surrounding blue navigation. Calm confident, no neon cyan.",
+      "file": "01-race-B-teal.png",
+      "size": [
+        887,
+        1773
+      ],
+      "source_image": "/home/thupv/.codex/generated_images/01a2310e-2276-7a71-9a8e-1a84347a9a8b/exec-9481f684-0e4a-42f0-9e03-3ae0ecdb44ee.png"
+    },
+    {
+      "id": "C",
+      "prompt": "Use case: precise-object-edit.\nAsset type: full-screen Vietnamese Racing Manager UI color concept, portrait.\nInput image: edit target /home/thupv/Desktop/DataSSD/racing_manager/Design/Demos/SoftMiniature/approved/01-race.png.\nMake an extremely localized color-only edit to the supplied approved Soft Miniature screenshot. Preserve original exact composition, all positions, dimensions, Vietnamese typography and every number, all illustrations, cars, ocean blue backdrop, warm ivory panels, clay materials, shadows and highlights. No redesign, no new text or labels, no A/B marker, no cropping. Requested output 886x1920 if possible, maintain original full screenshot proportions.\nChange ONLY the orange/yellow-orange button surfaces of these five controls: top right “Cơ sở”; the two enabled “3.2K” upgrade buttons for “Động cơ” and “Lốp”; the enabled “3.2K” revenue button for “Vé đua”; and selected bottom navigation tab background behind “Đua”. All three enabled purchase buttons must use the same palette. Preserve their golden coin icons exactly, do not recolor the coins. Keep every grey disabled/locked button exactly grey. Keep green + buttons at the top and green income/status badges unchanged. Preserve the gold trophy, coins, yellow player car and yellow ranking highlight. Keep existing white button text with dark navy outline/shadow readable; selected tab label navy. Preserve soft miniature molded rounded button relief, make edge and lower shadow a darker tone of the new button color.\nPalette variation: C — soft medium violet / indigo accent. Button faces muted periwinkle-violet (#8876BD / #A595D0 highlights), deep indigo edges (#514775), readable white text. Selected Đua tab same violet family. Cool gentle contrast to ivory and ocean, no neon purple.",
+      "file": "01-race-C-violet.png",
+      "size": [
+        887,
+        1773
+      ],
+      "source_image": "/home/thupv/.codex/generated_images/01a2310e-2276-7a71-9a8e-1a84347a9a8b/exec-57e55f49-6962-4b81-ac9b-75dbf4f46691.png"
+    }
+  ],
+  "reference_size": [
+    887,
+    1772
+  ]
+}
