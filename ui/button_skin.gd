@@ -10,6 +10,10 @@ static func palette(top: Color, bottom: Color, edge: Color, scale: float = 1.0) 
 	top = Soft.warm(top)
 	bottom = Soft.warm(bottom)
 	edge = Soft.warm(edge)
+	var soft_kind := _soft_kind(top)
+	if soft_kind != "":
+		var soft_skin := Soft.surface(soft_kind, Vector4(10, 4, 10, 6) * scale) as StyleBoxTexture
+		return Soft.fit_button(soft_skin, Vector2(4096.0, 48.0 * scale))
 	var key := "%s/%s/%s/%.3f" % [top.to_html(), bottom.to_html(), edge.to_html(), scale]
 	if not _textures.has(key):
 		var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="216" height="48" viewBox="0 0 216 48"><defs><linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#%s"/><stop offset="1" stop-color="#%s"/></linearGradient></defs><rect x="1" y="4" width="214" height="43" rx="21.5" fill="#%s"/><rect x="1" y="1" width="214" height="43" rx="21.5" fill="url(#face)" stroke="#%s" stroke-width="1.6"/></svg>' % [top.to_html(false), bottom.to_html(false), edge.to_html(false), edge.to_html(false)]
@@ -28,6 +32,19 @@ static func palette(top: Color, bottom: Color, edge: Color, scale: float = 1.0) 
 	skin.set_meta("rounded_scale", scale)
 	skin.set_meta("rounded_palette", [top, bottom, edge])
 	return skin
+
+
+## Flat palettes in the accent families use the shared glossy kit so every screen matches.
+static func _soft_kind(top: Color) -> String:
+	if top.s < 0.2 and top.v < 0.9:
+		return "disabled"
+	if top.s >= 0.4 and top.h >= 0.2 and top.h <= 0.42:
+		return "race"
+	if top.s >= 0.4 and top.h >= 0.5 and top.h <= 0.66:
+		return "amber"
+	if top.s >= 0.08 and top.s < 0.4 and top.h >= 0.5 and top.h <= 0.58 and top.v >= 0.9:
+		return "cancel"
+	return ""
 
 
 static func rounded(source: StyleBox, scale: float = 1.0) -> StyleBox:
