@@ -333,7 +333,7 @@ func _buy_button(sku: String) -> Button:
 		var top := Color("c9ced2") if disabled else Color("ff9a3a" if not pressed else "f07f20")
 		button.add_theme_stylebox_override(state, ButtonSkin.palette(top, Color("b8bec3") if disabled else Color("e8700f" if pressed else "ff831e"), Color("9aa1a6") if disabled else Color("a8420a" if pressed else "d5570e")))
 		button.add_theme_color_override("font_" + state + "_color" if state != "normal" else "font_color", Color("657079") if disabled else Color.WHITE)
-	button.add_theme_color_override("font_outline_color", HdUi.Soft.accent("rim"))
+	button.add_theme_color_override("font_outline_color", HdUi.Soft.accent("text_outline"))
 	button.add_theme_constant_override("outline_size", 0 if button.disabled else 3)
 	button.pressed.connect(func() -> void: buy_pressed.emit(sku))
 	buy_buttons[sku] = button

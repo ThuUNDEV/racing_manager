@@ -248,7 +248,7 @@ static func style_button(b: Button, kind: String) -> void:
 	if col == Color.WHITE:
 		# Chữ nút kẹo như demo: trắng, viền đậm cùng tông nút, đổ bóng nhẹ.
 		var rim := Soft.accent("rim", kind == "amber") if kind in ["race", "orange", "upgrade", "buy", "action", "amber"] else Color("14407c")
-		b.add_theme_color_override("font_outline_color", rim)
+		b.add_theme_color_override("font_outline_color", Soft.TEXT_OUTLINE)
 		b.add_theme_constant_override("outline_size", 4)
 		b.add_theme_color_override("font_shadow_color", Color(rim, 0.45))
 		b.add_theme_constant_override("shadow_offset_y", 1)

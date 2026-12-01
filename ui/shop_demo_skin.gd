@@ -184,7 +184,7 @@ const BUTTON_KINDS := {
 	"ad": {"variation": &"AdButton", "color": Color("2f8be6"), "dark": Color("1456a3")},
 	"buy": {"variation": &"BuyButton", "color": Color("34a82c"), "dark": Color("1f7a1a")},
 }
-const BUTTON_OUTLINES := {&"BuyButton": Color(0.1, 0.4, 0.1), &"GemButton": Color(0.25, 0.1, 0.45), &"AdButton": Color(0.07, 0.27, 0.55)}
+const BUTTON_OUTLINES := {&"BuyButton": Color("0e3470"), &"GemButton": Color(0.25, 0.1, 0.45), &"AdButton": Color("0e3470")}
 
 
 static func price_text(b: Button, preferred_size: int = 18, unit: float = 1.0) -> void:

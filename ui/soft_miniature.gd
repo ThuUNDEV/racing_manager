@@ -43,7 +43,11 @@ static func warm(color: Color) -> Color:
 static func secondary_palette() -> String:
 	return "sky" if active_palette() == "leaf" else "leaf"
 
+const TEXT_OUTLINE := Color("0e3470")
+
 static func accent(role: String, secondary: bool = false) -> Color:
+	if role == "text_outline":
+		return TEXT_OUTLINE
 	return Color(PALETTES[secondary_palette() if secondary else active_palette()][role])
 
 const GLOSS_PALETTES := {

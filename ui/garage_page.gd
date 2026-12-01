@@ -273,7 +273,7 @@ func _cta(text: String, enabled: bool, cb: Callable) -> Button:
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_style_button(b, C_ORANGE, Color.WHITE, HdUi.Soft.accent("lo"))
 	b.add_theme_color_override("font_disabled_color", Color.WHITE)
-	b.add_theme_color_override("font_outline_color", HdUi.Soft.accent("rim") if enabled else Color("6d7480"))
+	b.add_theme_color_override("font_outline_color", HdUi.Soft.accent("text_outline") if enabled else Color("6d7480"))
 	b.add_theme_constant_override("outline_size", 0)
 	var inactive := _box(Color("eeeae1"), Color("d9d5cd"), 14, 1)
 	inactive.set_meta("rounded_button", true)
