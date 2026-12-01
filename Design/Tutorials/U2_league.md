@@ -10,17 +10,19 @@
 
 ## Kịch bản
 
+### Chỉ tab (tối đa một dòng, bàn tay chỉ tab, người chơi bấm tab)
+
+> Đủ cúp để nâng tốc độ rồi, Sếp! Vào tab Giải nhé.
+
+Khóa lời thoại: `data.tutorial.nav_league`.
+
 ### Stage 0
 
 **Nhịp 1:**
 
-> Sếp nhớ những chiếc cúp mình mang về chứ? Giờ dùng chúng để đầu tư thêm cho đội được rồi.
+> Mình nâng tốc độ nhé, cần %d cúp. Sếp bấm nút này, tôi ghi lại chỉ số cho đội.
 
-**Nhịp 2:**
-
-> Mình thử nâng tốc độ nhé, cần %d cúp. Sếp bấm nút này, tôi ghi lại chỉ số cho đội.
-
-Khóa lời thoại: `data.tutorial.finish_top_3_earn_trophies`.
+Khóa lời thoại: `data.tutorial.league_buy_speed`.
 
 ### Stage 1
 

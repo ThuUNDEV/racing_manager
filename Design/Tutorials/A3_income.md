@@ -22,11 +22,11 @@ Khóa lời thoại: `tutorial.crowd_pays_cash_per_second`.
 
 **Nhịp 1:**
 
-> Xe có thêm sức rồi. Muốn tiếp tục nâng, mình cần nguồn tiền đều đặn. Ticket Marketing, Victory Celebrations và Parking thêm tiền thu được; Grandstands nhân doanh thu.
+> Xe có thêm sức rồi. Muốn tiếp tục nâng, mình cần nguồn tiền đều đặn. Bán vé, Mừng công và Bãi xe thêm tiền thu được; Khán đài nhân doanh thu.
 
 **Nhịp 2:**
 
-> Các mốc sao, cơ sở và boost cũng giúp tăng thu nhập. Trước mắt, mình thử nâng Ticket Marketing một lần nhé.
+> Các mốc sao, cơ sở và boost cũng giúp tăng thu nhập. Trước mắt, mình thử nâng Bán vé một lần nhé.
 
 Khóa lời thoại: `tutorial.income.sources`.
 
@@ -34,7 +34,7 @@ Khóa lời thoại: `tutorial.income.sources`.
 
 **Nhịp 1:**
 
-> Mình bắt đầu với Ticket Marketing nhé. Giá nâng cấp là %s tiền — Sếp bấm ở đây, rồi cùng xem thu nhập tăng thế nào!
+> Mình bắt đầu với Bán vé nhé. Giá nâng cấp là %s tiền — Sếp bấm ở đây, rồi cùng xem thu nhập tăng thế nào!
 
 Khóa lời thoại: `tutorial.income.upgrade`.
 
@@ -54,7 +54,7 @@ Khóa lời thoại: `tutorial.income.increased`.
 
 **Nhịp 1:**
 
-> Còn thiếu một chút tiền để nâng Ticket Marketing thôi. Cứ để thu nhập tích thêm nhé, tôi kiểm tra xe trong lúc chờ.
+> Còn thiếu một chút tiền để nâng Bán vé thôi. Cứ để thu nhập tích thêm nhé, tôi kiểm tra xe trong lúc chờ.
 
 Khóa lời thoại: `tutorial.income.waiting`.
 

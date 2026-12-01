@@ -206,10 +206,7 @@ func run() -> void:
 	main._lock_sig = ""
 	main._refresh_light()
 	main._pump_intro()
-	check(tut.intro == "U7_class" and not tut.tip_mode, "hướng dẫn mở khóa được ưu tiên trước mẹo")
-	tut._on_primary()
-	main._pump_intro()
-	check(tut.intro == "C4_star" and tut.tip_mode, "xong hướng dẫn mở khóa mới tới mẹo")
+	check(Tutorial.intro_seen(state, "U7_class") and tut.intro == "C4_star" and tut.tip_mode, "tính năng im lặng chỉ ghi đã xem, không chen trước mẹo")
 	tut._on_primary()
 	state.tutorial["gated"] = false
 	state.tutorial["tips_seen"] = []

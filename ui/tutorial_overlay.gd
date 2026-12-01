@@ -666,13 +666,8 @@ func _update_view() -> void:
 	if nav != "":
 		var nf := Tutorial.feature(nav)
 		_portrait.texture = LINH_PORTRAITS["point"]
-		_text.text = I18n.t("tutorial.tap_tab_here") % String(nf.get("name", ""))
-		var nav_lines := Tutorial.intro_lines(nf)
-		if not nav_lines.is_empty():
-			var nav_script: Dictionary = nf.get("navigation", {})
-			var purpose := String(nf.get("stages", {}).get(String(nav_script.get("purpose_stage", "0")), {}).get("text", "")).split("\n\n", false)
-			if purpose.size() > 1:
-				_text.text = purpose[mini(int(nav_script.get("purpose_page", 0)), purpose.size() - 1)] + "\n\n" + _text.text
+		var nav_text := String(nf.get("nav_text", ""))
+		_text.text = nav_text if nav_text != "" else I18n.t("tutorial.tap_tab_here") % String(nf.get("name", ""))
 		_primary.text = I18n.t("common.got")
 		_primary.visible = not _nav_force  # chế độ nhẹ: có nút Đã hiểu; chế độ bắt buộc: chỉ bấm tab hoặc Bỏ qua
 		_skip.text = I18n.t("tutorial.skip")
@@ -747,7 +742,7 @@ func _update_view() -> void:
 func _place_panel() -> void:
 	var lesson_step := intro == "" and nav == ""
 	_dots.visible = lesson_step
-	_badge.visible = not lesson_step
+	_badge.visible = not lesson_step and tip_mode
 	if lesson_step:
 		_dots.set_progress(maxi(0, Tutorial.step_ids().find(step)), Tutorial.step_ids().size())
 	else:

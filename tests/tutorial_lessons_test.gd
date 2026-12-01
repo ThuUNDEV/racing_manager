@@ -58,8 +58,7 @@ func run() -> void:
 	tut.blocked = false
 	tut._process(0.1)
 	check(not Tutorial.intro_seen(state, "U4_shop") and Tutorial.lesson_progress("U4_shop", state)["status"] == "active", "showing the purpose does not complete the lesson")
-	tut._on_primary()
-	check(tut._page == 1 and tut._hand.visible, "read the purpose before the action")
+	check(tut._page == 0 and not tut._has_more_pages() and tut._hand.visible, "the action is shown at once, with no read-only page")
 	check(state.save_game(), "save an active lesson checkpoint")
 	main.queue_free()
 	await settle()
@@ -73,7 +72,7 @@ func run() -> void:
 	check(tut.show_intro("U4_shop"), "resume only the pending gear lesson")
 	tut.blocked = false
 	tut._process(0.1)
-	check(tut.intro_sub == 0 and tut._page == 1 and tut._hand.visible, "resume at the action without replaying the purpose")
+	check(tut.intro_sub == 0 and tut._page == 0 and tut._hand.visible, "resume at the action")
 	var gems_before: int = state.gems
 	check(not state.open_gear_pack("standard", 1).is_empty(), "perform the actual coupon purchase")
 	tut._process(0.1)
@@ -115,7 +114,7 @@ func run() -> void:
 	state.tutorial["lessons"]["U4_shop"] = {"status": "done"}
 	check(Tutorial.intro_seen(state, "U4_shop"), "completion checkpoint prevents replay before the legacy seen flag is written")
 	var cleaned: Dictionary = state._clean_lesson_progress({"U4_shop": {"status": "active", "sub": 999, "page": 999}, "unknown": {"status": "done"}})
-	check(not cleaned.has("unknown") and cleaned["U4_shop"]["sub"] == 0 and cleaned["U4_shop"]["page"] == 1, "unknown lessons are ignored and obsolete stages are clamped")
+	check(not cleaned.has("unknown") and cleaned["U4_shop"]["sub"] == 0 and cleaned["U4_shop"]["page"] == 0, "unknown lessons are ignored and obsolete stages are clamped")
 	var bad: Dictionary = state._save_data()
 	bad["tutorial"]["lessons"] = {"U4_shop": {"status": "active", "page": "bad"}}
 	check(not state.save_game(bad), "reject a malformed lesson checkpoint")

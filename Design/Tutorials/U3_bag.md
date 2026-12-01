@@ -1,26 +1,16 @@
-# U3_bag — Quản lý phụ kiện
+# U3_bag — Mở khóa Túi (im lặng)
 
-**Mục đích:** Biết Túi giữ phụ kiện, đồ trùng thành mảnh và đủ mảnh thì nâng cấp.
+**Mục đích:** Mở tab Túi theo lượt; chỉ có chấm đỏ báo tính năng mới, không hộp thoại.
 
 **Bắt đầu:** Sau 4 lượt hoàn tất, hướng dẫn ở `bag`.
 
-**Hoàn thành:** Đọc và xác nhận hết các nhịp thoại.
+**Hoàn thành:** Người chơi vào tab/nút của tính năng; hệ thống ghi đã xem, không hiện hộp thoại.
 
 **Nguồn chạy thật:** [data/tutorials/features/gear_bag.json](../../data/tutorials/features/gear_bag.json).
 
 ## Kịch bản
 
-### Stage 0
-
-**Nhịp 1:**
-
-> Phụ kiện của đội được giữ trong Túi này nhé, Sếp. Lúc nào muốn kiểm tra đồ đang có, mình vào đây.
-
-**Nhịp 2:**
-
-> Nếu mở trùng một món, mình nhận mảnh của món đó. Gom đủ mảnh là nâng cấp được — tôi thích tận dụng những gì đội đã có.
-
-Khóa lời thoại: `data.tutorial.bag_holds_gear_upgrade`.
+Không có lời thoại. Tính năng mở theo lượt; chấm đỏ ở tab báo tính năng mới.
 
 ## Kiểm tra riêng
 

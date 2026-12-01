@@ -1,26 +1,16 @@
-# U7_class — Chọn bộ môn
+# U7_class — Mở khóa Class (im lặng)
 
-**Mục đích:** Hiểu mỗi bộ môn có chỉ số ưu tiên để định hướng đầu tư.
+**Mục đích:** Mở nút Class theo lượt; không hộp thoại.
 
 **Bắt đầu:** Sau 10 lượt hoàn tất, hướng dẫn ở `race`.
 
-**Hoàn thành:** Đọc và xác nhận hết các nhịp thoại.
+**Hoàn thành:** Người chơi vào tab/nút của tính năng; hệ thống ghi đã xem, không hiện hộp thoại.
 
 **Nguồn chạy thật:** [data/tutorials/features/race_classes.json](../../data/tutorials/features/race_classes.json).
 
 ## Kịch bản
 
-### Stage 0
-
-**Nhịp 1:**
-
-> Đi cùng nhau được một chặng rồi, Sếp nhỉ. Giờ mình có thể tính xem đội muốn theo bộ môn nào.
-
-**Nhịp 2:**
-
-> Mỗi bộ môn cần thế mạnh khác nhau. Sếp mở Class xem thử nhé — chọn hướng rồi, mình sẽ biết nên đầu tư vào đâu.
-
-Khóa lời thoại: `data.tutorial.each_discipline_favors_different_stats`.
+Không có lời thoại. Tính năng mở theo lượt; chấm đỏ ở tab báo tính năng mới.
 
 ## Kiểm tra riêng
 

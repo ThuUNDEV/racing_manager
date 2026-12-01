@@ -14,9 +14,9 @@ Tiến độ từng tutorial lưu riêng: chưa bắt đầu → đang chạy (s
 | [A7_race2](A7_race2.md) | Sếp tiếp quản | Kết thúc làm quen bằng lời dẫn theo thành tích; không lặp hướng dẫn nâng Power. |
 | [U2_league](U2_league.md) | Nâng cấp bằng cúp | Tự dùng cúp mua một nâng cấp tốc độ, xem chỉ số trước–sau và hiểu áp dụng từ lượt tiếp theo. |
 | [U4_shop](U4_shop.md) | Mở phụ kiện đầu tiên | Dùng coupon mở đúng một gói và hiểu phụ kiện tăng Power cho đội. |
-| [U3_bag](U3_bag.md) | Quản lý phụ kiện | Biết Túi giữ phụ kiện, đồ trùng thành mảnh và đủ mảnh thì nâng cấp. |
+| [U3_bag](U3_bag.md) | Mở khóa Túi (im lặng) | Mở tab Túi theo lượt; chỉ có chấm đỏ báo tính năng mới, không hộp thoại. |
 | [U5_drivers](U5_drivers.md) | Tuyển tay đua | Dùng coupon tuyển một tay đua và biết nơi xem, chọn người lái. |
-| [U7_class](U7_class.md) | Chọn bộ môn | Hiểu mỗi bộ môn có chỉ số ưu tiên để định hướng đầu tư. |
+| [U7_class](U7_class.md) | Mở khóa Class (im lặng) | Mở nút Class theo lượt; không hộp thoại. |
 | [C1_offline](C1_offline.md) | Thu nhập khi vắng mặt | Hiểu tỷ lệ và giới hạn thời gian tích lũy thu nhập offline. |
 | [C2_trophy](C2_trophy.md) | Đủ cúp để đầu tư | Nhắc dùng số cúp đang đủ mua nâng cấp. |
 | [C6_weaker](C6_weaker.md) | Tay đua mạnh hơn | Nhắc xem tay đua sở hữu có tổng chỉ số tốt hơn người đang lái. |
@@ -27,7 +27,7 @@ Tiến độ từng tutorial lưu riêng: chưa bắt đầu → đang chạy (s
 
 Phần làm quen chạy theo thứ tự trong danh sách `onboarding` của `data/tutorial.json`. Các tutorial tính năng theo mốc 2/3/4/5/7/10 lượt. Mẹo chỉ hiện khi đúng tình huống. Mỗi lúc chỉ một tutorial chiếm callout.
 
-Tutorial tính năng tự xuất hiện từ bất kỳ tab nào khi đủ điều kiện, sau khi đóng modal hoặc bảng kết quả. Bàn tay dẫn tới đúng tab; Garage có thêm bước Đội → Garage. Chỉ hoàn tất dẫn đường khi tới đúng nơi. Đọc mục đích rồi thì không lặp khi vào tab. Rời tutorial đang dở sẽ được dẫn trở lại, giữ nguyên tiến độ.
+Tutorial tính năng tự xuất hiện từ bất kỳ tab nào khi đủ điều kiện, sau khi đóng modal hoặc bảng kết quả. Bàn tay dẫn tới đúng tab; Garage có thêm bước Đội → Garage. Chỉ hoàn tất dẫn đường khi tới đúng nơi. Mỗi tutorial tính năng chỉ có hai chạm: bấm tab (một dòng nêu lý do, kèm bàn tay) rồi bấm nút thao tác; không có trang chỉ để đọc. Túi (U3) và Class (U7) im lặng, chỉ có chấm đỏ. Rời tutorial đang dở sẽ được dẫn trở lại, giữ nguyên tiến độ.
 
 Cơ chế game (mua, trao quà, mô phỏng đua) vẫn dùng logic thật, không nằm trong kịch bản. Đổi phần thưởng hoặc điều kiện game cần kiểm tra logic tương ứng.
 

@@ -10,25 +10,27 @@
 
 ## Kịch bản
 
+### Chỉ tab (tối đa một dòng, bàn tay chỉ tab, người chơi bấm tab)
+
+> Có coupon mở gói phụ kiện rồi, Sếp! Vào Shop thử nhé.
+
+Khóa lời thoại: `data.tutorial.nav_gear_pack`.
+
 ### Stage 0
 
 **Nhịp 1:**
 
-> Tôi tìm được thêm một cách tăng sức mạnh cho đội: phụ kiện. Mình có sẵn một coupon mở gói để thử đây!
+> Sếp bấm nút sáng để mở gói phụ kiện bằng coupon, không tốn gem.
 
-**Nhịp 2:**
-
-> Sếp mở gói này nhé. Lần này dùng coupon, không tốn gem.
-
-Khóa lời thoại: `data.tutorial.gear_boosts_driver_stats_open`.
+Khóa lời thoại: `data.tutorial.open_gear_pack`.
 
 ### Stage 1
 
 **Nhịp 1:**
 
-> Có kết quả rồi! Phụ kiện hiện đóng góp tổng cộng %s Power cho đội. Mình có thêm một hướng để đầu tư rồi đấy.
+> Phụ kiện đóng góp %s Power cho đội rồi!
 
-Khóa lời thoại: `data.tutorial.duplicates_turn_into_shards_with`.
+Khóa lời thoại: `data.tutorial.gear_pack_result`.
 
 ## Kiểm tra riêng
 

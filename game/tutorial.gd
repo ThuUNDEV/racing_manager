@@ -222,7 +222,7 @@ static func validate() -> PackedStringArray:
 			errs.append("tutorial.json: %s: two features share race %d" % [id, r])
 		races[r] = true
 		last = r
-		if intro_lines(f).is_empty():
+		if intro_lines(f).is_empty() and not bool(f.get("silent", false)):
 			errs.append("tutorial.json: %s: missing guidance text" % id)
 	if features().is_empty():
 		errs.append("tutorial.json: could not read the feature list")

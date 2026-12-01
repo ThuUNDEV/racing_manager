@@ -15,13 +15,9 @@
     "tab": "shop"
   },
   "completion": "perform_action_and_acknowledge",
-  "navigation": {
-    "purpose_stage": "0",
-    "purpose_page": 0
-  },
   "stages": {
     "0": {
-      "text": "@data.tutorial.every_driver_has_their_own",
+      "text": "@data.tutorial.open_driver_pack",
       "roles": [
         "purpose",
         "action"
@@ -34,5 +30,6 @@
       ]
     }
   },
-  "action_metric": "driver_open_count"
+  "action_metric": "driver_open_count",
+  "nav_text": "@data.tutorial.nav_driver_pack"
 }

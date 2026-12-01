@@ -153,3 +153,14 @@ Không đổi: `SAVE_VERSION`, logic mở khóa theo số lượt, khóa tầng 
 - Đã xóa 2 khóa i18n của quà ngày; thêm 1 khóa mới ở 8 ngôn ngữ (bản ngoài vi/en là máy dịch).
 - Save đang ở giữa lịch (đã qua lượt 3, chưa tới lượt 4) sẽ không nhận coupon vì quà đã chuyển từ lượt 4 sang lượt 3; bỏ qua vì chỉ save mới bị gated và game chưa phát hành.
 - Kiểm chứng: `tutorial_unlock_test`, `tutorial_tips_test`, `tutorial_test`, `i18n_test`, `gear_test`, `gear_ui_test`, `iap_test`, `shop_packs_test`, `daily_rewards_test` đạt 0 lỗi. `shop_ui_test` ("Settings button opens audio and tips controls", đếm 3 công tắc) đỏ, không liên quan tutorial.
+
+## 9. Tutorial tính năng chỉ còn hai chạm (01/12/2026, theo yêu cầu)
+
+Vấn đề: mỗi tutorial tính năng bắt người chơi qua một trang chỉ để đọc (`Tiếp`) trước khi chỉ tab, rồi lại lặp lý do khi vào tab. U4 có bốn hộp thoại cho hai việc thật.
+
+- **U2, U4, U5:** bước chỉ tab chỉ còn một dòng (`nav_text` trong JSON) vừa nêu lý do vừa có bàn tay chỉ tab; không có nút `Tiếp`. Trong tab, stage 0 là một dòng thao tác, bàn tay chỉ nút. Tổng cộng hai chạm: tab, rồi nút.
+- **U4, kết quả mở gói:** một dòng ngắn nêu Power đội tăng, tự đóng sau `Tutorial.AFTER_SEC` giây, không cần bấm.
+- **U3 (Túi) và U7 (Class):** `"silent": true`, không còn hộp thoại và không chỉ tab. Tính năng vẫn mở theo lượt như cũ (là cổng khóa của tab/nút). Chấm đỏ ở tab Túi giữ tới khi người chơi vào tab; hệ thống ghi đã xem lúc đó.
+- **Nhãn `MỞ KHÓA`** bỏ khỏi hộp thoại; nhãn `MẸO` của mẹo giữ nguyên.
+- **U6_garage** (`garage.json`) vẫn không có trong `data/tutorial.json`, nên không chạy; chưa xử lý.
+- Lời mới có ở cả 8 ngôn ngữ; bản ngoài vi/en do máy dịch, cần người bản ngữ xem lại.

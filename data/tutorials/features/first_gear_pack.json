@@ -15,24 +15,21 @@
     "tab": "shop"
   },
   "completion": "perform_action_and_acknowledge",
-  "navigation": {
-    "purpose_stage": "0",
-    "purpose_page": 0
-  },
   "stages": {
     "0": {
-      "text": "@data.tutorial.gear_boosts_driver_stats_open",
+      "text": "@data.tutorial.open_gear_pack",
       "roles": [
         "purpose",
         "action"
       ]
     },
     "1": {
-      "text": "@data.tutorial.duplicates_turn_into_shards_with",
+      "text": "@data.tutorial.gear_pack_result",
       "roles": [
         "complete"
       ]
     }
   },
-  "action_metric": "gear_open_count"
+  "action_metric": "gear_open_count",
+  "nav_text": "@data.tutorial.nav_gear_pack"
 }

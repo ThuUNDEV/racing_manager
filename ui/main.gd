@@ -3074,6 +3074,10 @@ func _pump_intro() -> void:
 			var id: String = f["id"]
 			if not GameState.feature_unlocked(id) or Tutorial.intro_seen(GameState, id) or not Tutorial.intro_ready(f, GameState):
 				continue
+			if bool(f.get("silent", false)):
+				if _intro_tab_ok(f):
+					GameState.complete_lesson(id)
+				continue
 			if _intro_tab_ok(f):
 				_tutorial.show_intro(id)
 				return

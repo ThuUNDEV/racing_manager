@@ -9,13 +9,9 @@
     "wait": "affordable_trophy_upgrade"
   },
   "completion": "perform_action_and_acknowledge",
-  "navigation": {
-    "purpose_stage": "0",
-    "purpose_page": 0
-  },
   "stages": {
     "0": {
-      "text": "@data.tutorial.finish_top_3_earn_trophies",
+      "text": "@data.tutorial.league_buy_speed",
       "args": [
         "cost"
       ],
@@ -38,5 +34,6 @@
   "script_version": 2,
   "action": "trophy_upgrade",
   "upgrade_id": "speed_tune",
-  "target": "node:Buy_speed_tune"
+  "target": "node:Buy_speed_tune",
+  "nav_text": "@data.tutorial.nav_league"
 }

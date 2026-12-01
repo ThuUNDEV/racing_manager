@@ -12,10 +12,10 @@ GOALS = {
     'A7_race2': ('Sếp tiếp quản', 'Kết thúc làm quen bằng lời dẫn theo thành tích; không lặp hướng dẫn nâng Power.'),
     'U2_league': ('Nâng cấp bằng cúp', 'Tự dùng cúp mua một nâng cấp tốc độ, xem chỉ số trước–sau và hiểu áp dụng từ lượt tiếp theo.'),
     'U4_shop': ('Mở phụ kiện đầu tiên', 'Dùng coupon mở đúng một gói và hiểu phụ kiện tăng Power cho đội.'),
-    'U3_bag': ('Quản lý phụ kiện', 'Biết Túi giữ phụ kiện, đồ trùng thành mảnh và đủ mảnh thì nâng cấp.'),
+    'U3_bag': ('Mở khóa Túi (im lặng)', 'Mở tab Túi theo lượt; chỉ có chấm đỏ báo tính năng mới, không hộp thoại.'),
     'U5_drivers': ('Tuyển tay đua', 'Dùng coupon tuyển một tay đua và biết nơi xem, chọn người lái.'),
     'U6_garage': ('Chọn xe', 'Hiểu giá trị xe mới, nâng cấp riêng từng xe và nơi đổi diện mạo.'),
-    'U7_class': ('Chọn bộ môn', 'Hiểu mỗi bộ môn có chỉ số ưu tiên để định hướng đầu tư.'),
+    'U7_class': ('Mở khóa Class (im lặng)', 'Mở nút Class theo lượt; không hộp thoại.'),
     'C1_offline': ('Thu nhập khi vắng mặt', 'Hiểu tỷ lệ và giới hạn thời gian tích lũy thu nhập offline.'),
     'C2_trophy': ('Đủ cúp để đầu tư', 'Nhắc dùng số cúp đang đủ mua nâng cấp.'),
     'C4_star': ('Mốc sao doanh thu', 'Hiểu lợi ích tăng doanh thu ở mốc cấp gần nhất.'),
@@ -59,14 +59,20 @@ def main():
             else:
                 start = f"Điều kiện `{trigger.get('when', trigger.get('condition', ''))}`."
             out = [f'# {id} — {title}', f'**Mục đích:** {goal}', f'**Bắt đầu:** {start}',
-                   '**Hoàn thành:** ' + FINISH[lesson['completion']],
+                   '**Hoàn thành:** ' + ('Người chơi vào tab/nút của tính năng; hệ thống ghi đã xem, không hiện hộp thoại.' if lesson.get('silent') else FINISH[lesson['completion']]),
                    f'**Nguồn chạy thật:** [{relative}](../../{relative}).',
                    '## Kịch bản']
             if id == 'A4_engine':
                 out.append('Luồng mới: stage 4 (giải thích Power) → stage 0 (mua Động cơ thật) → stage 3 (chỉ thanh thông báo Power tăng, so sánh trước–sau và mức tăng màu xanh) → stage 1 (hiệu quả từ lượt sau). Thanh Power được giữ đến khi bấm Tiếp. Stage 2 chỉ nhắc khi thiếu tiền. Sau đó chuyển sang Doanh thu; giữ số stage cũ để tương thích save.')
             if id == 'A7_race2':
                 out.append('Luồng hiện hành vào thẳng stage 2, chỉ lời kết. Stage 0/1 không chạy, kể cả khi tiếp tục save cũ, để không lặp hướng dẫn nâng Power. Không chờ lượt đua tiếp theo.')
-            for stage, spec in lesson['stages'].items():
+            if lesson.get('silent'):
+                out.append('Không có lời thoại. Tính năng mở theo lượt; chấm đỏ ở tab báo tính năng mới.')
+            if lesson.get('nav_text'):
+                nav_key = lesson['nav_text'].removeprefix('@')
+                out.append('### Chỉ tab (tối đa một dòng, bàn tay chỉ tab, người chơi bấm tab)')
+                out.append(f'> {vi[nav_key]}\n\nKhóa lời thoại: `{nav_key}`.')
+            for stage, spec in lesson.get('stages', {}).items():
                 variants = spec.get('variants', {'': spec})
                 for variant, text_spec in variants.items():
                     out.append(f'### Stage {stage}' + (f' — {variant}' if variant else ''))
@@ -84,7 +90,7 @@ def main():
             index.append(f'| [{id}]({id}.md) | {title} | {goal} |')
     index += ['## Thứ tự và điều phối',
               'Phần làm quen chạy theo thứ tự trong danh sách `onboarding` của `data/tutorial.json`. Các tutorial tính năng theo mốc 2/3/4/5/7/10 lượt. Mẹo chỉ hiện khi đúng tình huống. Mỗi lúc chỉ một tutorial chiếm callout.',
-              'Tutorial tính năng tự xuất hiện từ bất kỳ tab nào khi đủ điều kiện, sau khi đóng modal hoặc bảng kết quả. Bàn tay dẫn tới đúng tab; Garage có thêm bước Đội → Garage. Chỉ hoàn tất dẫn đường khi tới đúng nơi. Đọc mục đích rồi thì không lặp khi vào tab. Rời tutorial đang dở sẽ được dẫn trở lại, giữ nguyên tiến độ.',
+              'Tutorial tính năng tự xuất hiện từ bất kỳ tab nào khi đủ điều kiện, sau khi đóng modal hoặc bảng kết quả. Bàn tay dẫn tới đúng tab; Garage có thêm bước Đội → Garage. Chỉ hoàn tất dẫn đường khi tới đúng nơi. Mỗi tutorial tính năng chỉ có hai chạm: bấm tab (một dòng nêu lý do, kèm bàn tay) rồi bấm nút thao tác; không có trang chỉ để đọc. Túi (U3) và Class (U7) im lặng, chỉ có chấm đỏ. Rời tutorial đang dở sẽ được dẫn trở lại, giữ nguyên tiến độ.',
               'Cơ chế game (mua, trao quà, mô phỏng đua) vẫn dùng logic thật, không nằm trong kịch bản. Đổi phần thưởng hoặc điều kiện game cần kiểm tra logic tương ứng.',
               '## Kiểm tra',
               '`tutorial_lessons_test.gd` kiểm tra từng định nghĩa, chạy riêng, save giữa thao tác, save sau mở gói, không chi tiền lặp và tương thích save cũ. Các test tutorial hiện có vẫn kiểm tra luồng toàn game.']

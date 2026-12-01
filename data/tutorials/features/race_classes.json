@@ -2,23 +2,12 @@
   "id": "U7_class",
   "name": "@data.tutorial.class_discipline",
   "target": "node:ClassButton",
-  "nav_hint": "force",
-  "purpose": "Understand the stat priorities of different race disciplines.",
+  "nav_hint": "none",
+  "purpose": "Unlock the Class button silently; no dialogue.",
   "trigger": {
     "completed_races": 10,
     "tab": "race"
   },
   "completion": "read_all",
-  "navigation": {
-    "purpose_stage": "0",
-    "purpose_page": 0
-  },
-  "stages": {
-    "0": {
-      "text": "@data.tutorial.each_discipline_favors_different_stats",
-      "roles": [
-        "explain"
-      ]
-    }
-  }
+  "silent": true
 }

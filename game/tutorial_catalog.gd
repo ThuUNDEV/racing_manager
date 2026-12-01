@@ -78,6 +78,8 @@ static func validate() -> PackedStringArray:
 					errors.append(id + ": entry condition does not match manifest order")
 				previous = id
 			for field in ["purpose", "trigger", "completion", "stages"]:
+				if field == "stages" and bool(item.get("silent", false)):
+					continue
 				if not item.has(field) or not item[field]:
 					errors.append("%s: missing %s" % [id, field])
 			var stages: Dictionary = item.get("stages", {})

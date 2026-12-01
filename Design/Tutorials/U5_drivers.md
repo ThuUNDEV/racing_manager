@@ -10,17 +10,19 @@
 
 ## Kịch bản
 
+### Chỉ tab (tối đa một dòng, bàn tay chỉ tab, người chơi bấm tab)
+
+> Có coupon tuyển tay đua rồi, Sếp! Vào Shop thử nhé.
+
+Khóa lời thoại: `data.tutorial.nav_driver_pack`.
+
 ### Stage 0
 
 **Nhịp 1:**
 
-> Tôi lo chiếc xe, nhưng người cầm lái cũng quan trọng lắm. Mình tìm thêm tay đua cho đội nhé?
+> Sếp bấm nút sáng để tuyển tay đua bằng coupon Pro nhé.
 
-**Nhịp 2:**
-
-> Mỗi tay đua có chỉ số và kỹ năng riêng. Có một coupon Pro Pack đây, Sếp mở thử xem ai sẽ về cùng mình!
-
-Khóa lời thoại: `data.tutorial.every_driver_has_their_own`.
+Khóa lời thoại: `data.tutorial.open_driver_pack`.
 
 ### Stage 1
 

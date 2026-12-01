@@ -194,8 +194,7 @@ func run() -> void:
 	check(Tutorial.nav_seen(state, "U2_league"), "ghi nhận đã bắt đầu dẫn tab")
 	tut.blocked = false
 	tut._process(0.1)
-	check(tut._panel.visible and tut._primary.visible and not tut._hand.visible, "giải thích mục đích trước khi chỉ tab")
-	tut._on_primary()
+	check(tut._panel.visible and tut._hand.visible and not tut._primary.visible and not tut._has_more_pages(), "một dòng vừa nói lý do vừa chỉ tab, không có trang chỉ để đọc")
 	var league_tab := main._nav_items[main.Tab.LEAGUE] as Control
 	check(tut._target.has("rect") and (tut._target["rect"] as Rect2).is_equal_approx(league_tab.get_global_rect()), "spotlight đúng tab Giải")
 	check(tut._hand.visible and not tut._primary.visible and tut._block_mode() == "hole", "bàn tay chỉ tab, chờ người chơi bấm đúng tab")
@@ -216,7 +215,6 @@ func run() -> void:
 	main._pump_intro()
 	check(tut.nav == "U4_shop" and tut._nav_force and main._tab == main.Tab.LEAGUE, "đang ở Giải vẫn tự xuất hiện hướng dẫn tới Shop")
 	tut._process(0.1)
-	tut._on_primary()
 	var shop_tab := main._nav_items[main.Tab.SHOP] as Control
 	check(tut._target.has("rect") and (tut._target["rect"] as Rect2).is_equal_approx(shop_tab.get_global_rect()), "từ Giải vẫn chỉ đúng tab Shop")
 	state.tutorial["state"] = "skipped"
@@ -227,8 +225,7 @@ func run() -> void:
 	main._pump_intro()
 	tut.blocked = false
 	tut._process(0.1)
-	check(tut.intro == "U4_shop" and tut._page == 1, "Shop: không lặp mục đích đã kể khi chỉ tab")
-	tut._on_primary()
+	check(tut.intro == "U4_shop" and tut._page == 0 and not tut._has_more_pages(), "Shop: chỉ một dòng thao tác, không lặp lại phần dẫn tab")
 	check(tut.intro == "U4_shop" and tut._hand.visible and tut._target.has("rect"), "tab Shop: hướng dẫn mở gear có bàn tay chỉ nút mở gói")
 	check(tut.wants_pause(), "mở gear câu đầu đang chờ thao tác: dừng game")
 	main._select_tab(main.Tab.RACE)
@@ -243,19 +240,17 @@ func run() -> void:
 	check(not tut.wants_pause(), "câu phụ sau thao tác không dừng game")
 	check(tut.intro_sub == 1 and tut._text.text.contains("Power"), "mở gói xong: câu thứ hai nói Power đội tăng")
 	check(tut._target.is_empty() and not tut._hand.visible and tut._primary.visible and tut._block_mode() == "", "đã mở gói: bỏ spotlight/bàn tay, chỉ xác nhận kết quả")
-	tut._process(10.0)
-	check(tut.intro == "U4_shop", "câu sau mở gói chờ người chơi đọc xong")
-	tut._on_primary()
-	check(tut.intro == "" and Tutorial.intro_seen(state, "U4_shop"), "đọc xong đóng hướng dẫn")
+	tut._process(1.0)
+	check(tut.intro == "U4_shop", "kết quả mở gói còn hiện vài giây")
+	tut._process(Tutorial.AFTER_SEC)
+	check(tut.intro == "" and Tutorial.intro_seen(state, "U4_shop"), "kết quả ngắn tự đóng, không cần bấm")
 	state.gear_open_count = 0
 	tut._explained_nav.clear()
 	check(tut.show_intro("U4_shop"), "vào Shop trực tiếp vẫn có lời giải thích")
 	tut._process(0.1)
-	check(tut._has_more_pages() and not tut._hand.visible and tut._block_mode() == "all", "chưa đọc mục đích thì chưa chỉ nút mở gói")
+	check(not tut._has_more_pages() and tut._hand.visible and not tut._primary.visible, "vào Shop trực tiếp: chỉ ngay nút mở gói, không trang đọc")
 	tut._on_primary()
-	check(tut._hand.visible and not tut._primary.visible, "đọc mục đích xong mới yêu cầu mở gói")
-	tut._on_primary()
-	check(tut.intro == "U4_shop" and tut._page == 1, "không thể dùng nút Tiếp để bỏ qua thao tác mở gói")
+	check(tut.intro == "U4_shop", "không thể dùng nút Tiếp để bỏ qua thao tác mở gói")
 	tut._finish_intro()
 	state.gear_open_count = 1
 	main._select_tab(main.Tab.RACE)
