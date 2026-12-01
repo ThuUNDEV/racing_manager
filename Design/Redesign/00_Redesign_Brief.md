@@ -86,6 +86,50 @@ Khuyến nghị: **A** nếu muốn tận dụng nền hiện tại, **B** nếu
 - Lưu ý: tên nâng cấp, giá, level, chỉ số trong ảnh concept là do model bịa, **không phải dữ liệu game**. Khi dựng thật phải lấy từ `data/*.json`.
 - Việc cần kiểm trước khi sản xuất hàng loạt: sinh thử 6 xe cùng góc nhìn, ánh sáng, độ dày, nền trong suốt để xác nhận độ nhất quán (xem mục 9, bước 2).
 
+## 8b. Quyết định thiết kế đã chốt (30/11/2026)
+
+| Chủ đề | Quyết định |
+|---|---|
+| Nhận xe mới | **Mở hộp** là nguồn xe chính (đã chốt 30/11/2026, thay cho các nguồn mua Xu/tiến trình/sự kiện đề xuất trước). **Cộng thêm xe sở hữu từ gói IAP.** Hộp mua bằng gì (Xu, Gem, thưởng) chưa chốt. |
+| Nâng cấp | **Hai lớp cộng với nhau** (đã chốt 30/11/2026): (1) nâng cấp **chung** Xe + Doanh thu bằng Xu như bản cũ; (2) **cấp riêng từng xe** bằng mảnh, mỗi cấp tăng chỉ số gốc của xe đó. Xe vì vậy khác nhau ở chỉ số gốc theo độ hiếm **và** cấp riêng. Thay thế quyết định trước "xe chỉ khác chỉ số gốc". |
+| Cuộc đua | **8 xe đua cùng lúc**. Xe của người chơi lúc đầu là **xe yếu nhất** và được nâng cấp dần để lên top. |
+| Độ hiếm | **4 bậc**. Độ hiếm **quyết định chỉ số gốc** của xe (xe hiếm hơn thì chỉ số gốc cao hơn). |
+| Bảo hiểm hộp (pity) | **Có, 30 lần mở**: đến lần thứ 30 mà chưa ra Sử thi trở lên thì lần đó chắc chắn ra Sử thi hoặc cao hơn; ra Sử thi trở lên thì đếm lại. Giả định từ đề xuất của tôi, bạn chỉ xác nhận con số 30. Tỉ lệ rơi phải hiển thị trong game. Tỉ lệ từng bậc: chưa chốt. |
+| Tỉ lệ rơi (Hộp Thường) | **Thường 60 % / Hiếm 30 % / Sử thi 9 % / Huyền thoại 1 %** (đã đồng ý; số khởi đầu, chưa cân bằng). |
+| Tỉ lệ rơi (Hộp Hiếm) | **Cao hơn Hộp Thường ở các bậc hiếm** (đã chốt hướng). Số cụ thể chưa chốt; đề xuất: Thường 20 % / Hiếm 45 % / Sử thi 28 % / Huyền thoại 7 %. |
+| Loại hộp | **2 loại theo phẩm**, mua bằng **Gem**. **Hộp Thường: 10 Gem/hộp, 100 Gem cho 10 hộp.** **Hộp Hiếm: 30 Gem/hộp** (10 hộp là 300 Gem, suy ra từ giá Hộp Thường nên **cần xác nhận**). Không giảm giá khi mở 10. |
+| Xe trùng và mảnh | Mở trúng xe đã có thì nhận **mảnh cùng bậc** (Thường, Hiếm, Sử thi, Huyền thoại). Mảnh dùng để **nâng cấp riêng xe**; người chơi **chọn xe đích** (theo mẫu `Team_Manager`, mục 8c). Số mảnh mỗi lần trùng, và chi phí mỗi cấp: **đề xuất tạm bên dưới, chưa duyệt**. |
+| Đề xuất mảnh (tạm) | Mỗi lần trùng: **Thường 5 / Hiếm 10 / Sử thi 25 / Huyền thoại 50 mảnh** (cùng cỡ gói mảnh 5/10/25/50 của tham chiếu). Chi phí lên cấp L (1 đến 10): **Thường 100×L, Hiếm 75×L, Sử thi 35×L, Huyền thoại 10×L** (sao chép mẫu tham chiếu; bậc cao tốn ít hơn). Tổng lên cấp 10: 5.500 / 4.125 / 1.925 / 550. **Cảnh báo:** nguồn mảnh duy nhất của ta là xe trùng từ hộp, nên các con số này nhiều khả năng quá cao; phải cân bằng bằng bảng tính. |
+| Chỉ số theo độ hiếm | **Bảng cố định, không dùng công thức** (tham chiếu `Team_Manager/data/garage.json`: tỉ lệ 2:5:10 giữa Hiếm, Sử thi, Huyền thoại). Giá trị tạm dùng: chỉ số gốc **Thường 10, Hiếm 20, Sử thi 50, Huyền thoại 100**; bonus % khi dùng **0 / +10 / +20 / +50 %**. Nằm trong `data/*.json`; là điểm xuất phát, phải cân bằng lại theo thang sức mạnh thật. |
+| Đối thủ | 7 xe đối thủ có sức mạnh **theo giải** (tham chiếu tăng khoảng ×2 mỗi giải), không theo độ hiếm. Cần bạn xác nhận. |
+| Đổi xe | Người chơi **đổi xe đua bất cứ lúc nào** trong bộ sưu tập; nâng cấp chung nên đổi xe không mất tiến trình nâng cấp. Sưu tập giúp có xe chỉ số gốc cao hơn để đua. |
+| Tay đua | **Giữ** hệ thống tay đua như bản cũ (huấn luyện, phong cách, thể lực). |
+| Thời lượng đua | **Giữ nguyên** bản cũ (`Design/10_Continuous_Race_Loop.md`, mặc định 60 giây/lượt, đếm ngược 3 giây). Brief trước ghi 45 giây là không còn đúng. |
+| Code cũ | **Giữ nguyên** đến khi bản dựng thử mới xong. Asset UI cũ đã xoá (commit `86d796f`). |
+| Bản dựng thử đầu | Chỉ **Đua + Xe + một giải**. |
+| Giải đấu | **Giữ nguyên** cấu trúc giải, chặng, thăng hạng như bản cũ (`Design/22_Race_Classes.md`, tài liệu giải liên quan). |
+| IAP và quảng cáo | **Giữ nguyên** gói IAP và quảng cáo như bản cũ (`Design/28_IAP_Packs.md`, `Design/26_Ads_Placements.md`), **cộng thêm** gói bán xe. |
+
+### Câu hỏi còn mở sau các quyết định trên
+
+- Số mảnh mỗi lần trùng và chi phí mỗi cấp (đề xuất tạm ở bảng trên) có hợp lý không? Xe Thường có cần nâng cấp riêng không?
+- Tỉ lệ rơi Hộp Hiếm (đề xuất: Thường 20 / Hiếm 45 / Sử thi 28 / Huyền thoại 7 %) và giá 10 hộp Hộp Hiếm (300 Gem?).
+- Pity 30 tính chung hay riêng từng loại hộp, và áp cho Sử thi hay Huyền thoại?
+- Mỗi bậc có bao nhiêu xe? Mỗi lần mở rơi xe nào trong bậc (đều hay có trọng số)?
+- Giá Gem phải khớp bậc Gem hiện tại (50/275/600/1300/3500) để tính chi phí mở hộp.
+
+## 8c. Tham chiếu từ Team_Manager (Race Star – Team Manager 1.9.0)
+
+Nguồn: `/home/thupv/Desktop/DataSSD/Team_Manager/data/odin/GarageConfig`, `LuckyDrawConfig`, `data/localization_en.json`. Nhãn: **Observed** = đọc trực tiếp từ dữ liệu; **Inferred** = suy ra.
+
+- **Xe và độ hiếm (Observed):** mỗi loại xe có 4 xe, một xe cho mỗi bậc (0, 2000, 3000, 4000); 6 loại xe nên 24 xe. Mỗi xe có 10 level riêng.
+- **Mảnh theo bậc (Observed):** có "Rare / Epic / Legendary Garage Shards" riêng; nhận mảnh thì **chọn xe đích** ("Pick a car for these shards"). Nâng cấp xe tốn mảnh cùng bậc.
+- **Chi phí nâng cấp xe, level 1 đến 10 (Observed):** Hiếm 75, 150, 225... 750 (tổng 4.125 mảnh); Sử thi 35, 70... 350 (tổng 1.925); Huyền thoại 10, 20... 100 (tổng 550). Bậc càng cao thì tổng mảnh càng ít, vì mảnh bậc cao khó kiếm hơn.
+- **Trùng xe (Inferred):** `DuplicateShardBundle` (343, 353, 363) có vẻ là **mã gói mảnh**, không phải số mảnh. Số mảnh thật: chưa biết. Với skin trùng, `LuckyDrawConfig` đổi thành gói `ShardBundle_Legendary_50` (50 mảnh Huyền thoại).
+- **Bảo hiểm (Observed một phần):** có chuỗi "Guaranteed {rarity} in {N} draws" cho gói tay đua; giá trị N không có trong dữ liệu đọc được.
+- **Giá quay (Observed):** vòng quay sự kiện tăng giá theo lượt (20, 60, 120... 2.400 Gem), không phải giá cố định như hộp của bạn.
+- **Ý nghĩa cho game này:** chia mảnh theo bậc, chọn xe đích, và tổng mảnh giảm dần theo bậc là mẫu đã được dùng thực tế. Các con số cụ thể của ta phải tự cân bằng.
+
 ## 9. Kế hoạch triển khai (sau khi duyệt)
 
 1. Duyệt brief này (thể loại, tầng, tab, hướng mỹ thuật).
@@ -97,4 +141,4 @@ Khuyến nghị: **A** nếu muốn tận dụng nền hiện tại, **B** nếu
 
 ## 10. Câu hỏi mở
 
-- Xoá code cũ ngay hay giữ đến khi slice mới xong?
+- (Đã trả lời mục 8b: giữ code cũ đến khi slice mới xong.)
